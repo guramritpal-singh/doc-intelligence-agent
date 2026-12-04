@@ -20,11 +20,11 @@ doc-intelligence-frontend/            Next.js (App Router) + Tailwind
 
 ## Run
 1. Database (WSL, in this folder): `docker compose up -d` (host port 5433; a native Windows Postgres owns 5432)
-2. Backend: `cd doc-intelligence-backend; mvn spring-boot:run` (needs OpenAI-compatible endpoint; see `claude-openai-proxy`)
+2. Backend: `cd doc-intelligence-backend; mvn spring-boot:run` (needs OpenAI-compatible endpoint; see `claude-gateway`)
 3. Frontend: `cd doc-intelligence-frontend; copy .env.local.example .env.local; npm run dev` -> http://localhost:3000
 
 ## Using Claude instead of OpenAI
-Run `D:\Workstation\claude-openai-proxy` (port 4000) and start the backend with:
+Run `D:\Workstation\claude-gateway` (port 4000) and start the backend with:
 ```powershell
 $env:OPENAI_BASE_URL = "http://localhost:4000"; $env:OPENAI_API_KEY = "anything"
 ```
