@@ -15,7 +15,7 @@ spring:
       mode: always
   ai:
     openai:
-      # claude-openai-proxy (routes chat to your Claude login, serves local embeddings). The key is ignored by the proxy.
+      # claude-gateway (routes chat to your Claude login, serves local embeddings). The key is ignored by the proxy.
       base-url: http://localhost:4000
       api-key: anything
       chat:
