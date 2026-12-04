@@ -1,7 +1,3 @@
-# Sub-projects are their own repos
-doc-intelligence-backend/
-doc-intelligence-frontend/
-doc-intelligence-processing/
 .claude/
 .env
 *.log
