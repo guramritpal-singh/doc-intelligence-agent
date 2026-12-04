@@ -15,14 +15,16 @@ spring:
       mode: always
   ai:
     openai:
-      # claude-gateway (routes chat to your Claude login, serves local embeddings). The key is ignored by the proxy.
-      base-url: http://localhost:4000
-      api-key: anything
+      api-key: anything          # both services ignore the key; Spring AI just requires a value
       chat:
+        # claude-gateway: the LLM brain (Claude via your Claude Code login)
+        base-url: http://localhost:4000
         options:
-          model: ${CHAT_MODEL:gpt-4o-mini}
+          model: ${CHAT_MODEL:gpt-4o-mini}   # name is ignored by the gateway, which maps it to its own Claude model
           temperature: 0.2
       embedding:
+        # doc-agent-processing: local embeddings (384 dims, must match pgvector `dimensions` below)
+        base-url: http://localhost:4001
         options:
           model: ${EMBEDDING_MODEL:text-embedding-3-small}
     vectorstore:
