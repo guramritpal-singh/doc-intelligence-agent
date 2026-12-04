@@ -7,7 +7,7 @@
 | Frontend (`doc-intelligence-frontend`, Next.js) | 3000 | UI only. Calls the backend; knows nothing about Claude or the database. |
 | Backend (`doc-intelligence-backend`, Spring Boot + Spring AI) | 8080 | Orchestrates everything. The only component that talks to Postgres. |
 | LLM gateway (`claude-gateway`, Python/FastAPI) | 4000 | The LLM brain. OpenAI-compatible chat API only; runs the Claude CLI. Reusable by other projects. |
-| Processing (`doc-agent-processing`, Python/FastAPI) | 4001 | OpenAI-compatible embeddings API, computed locally (fastembed, 384 dims). |
+| Processing (`doc-intelligence-processing`, Python/FastAPI) | 4001 | OpenAI-compatible embeddings API, computed locally (fastembed, 384 dims). |
 | Claude CLI (`claude -p`) | - | The LLM, on your Claude Code login. Started per request by the gateway. |
 | Postgres + pgvector (Docker, in WSL Ubuntu) | 5433 | Stores `vector_store` (chunks + embeddings) and `documents` (metadata). |
 
@@ -32,7 +32,7 @@ Browser --POST /api/documents/upload--> Backend --/v1/embeddings--> Processing :
 1. `Uploader.jsx` sends the file via `lib/api.js` to `POST /api/documents/upload`.
 2. `DocumentController` receives it and calls `DocumentService`.
 3. `DocumentService` extracts the text (PDFBox for PDFs), cleans it, and splits it into chunks of about 500 tokens.
-4. The backend requests an embedding for each chunk: `POST :4001/v1/embeddings` (doc-agent-processing).
+4. The backend requests an embedding for each chunk: `POST :4001/v1/embeddings` (doc-intelligence-processing).
 5. The processing service computes them locally (no Claude involved) and returns 384 numbers per chunk.
 6. The backend stores each chunk with its embedding in `vector_store`, and one row in `documents`.
 
@@ -84,5 +84,5 @@ The CLI returns the full reply at once, so the gateway emits it to the backend i
 | OpenAI to CLI translation, tool emulation | `claude-gateway/claude_gateway/engine/cli/translate.py` |
 | Running the CLI | `claude-gateway/claude_gateway/engine/cli/runner.py` |
 | Gateway HTTP routes | `claude-gateway/claude_gateway/api/` |
-| Embeddings model | `doc-agent-processing/doc_agent_processing/embeddings/service.py` |
-| Embeddings route | `doc-agent-processing/doc_agent_processing/api/embeddings.py` |
+| Embeddings model | `doc-intelligence-processing/doc_agent_processing/embeddings/service.py` |
+| Embeddings route | `doc-intelligence-processing/doc_agent_processing/api/embeddings.py` |
