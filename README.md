@@ -20,16 +20,18 @@ doc-intelligence-frontend/            Next.js (App Router) + Tailwind
 
 ## Run
 1. Database (WSL, in this folder): `docker compose up -d` (host port 5433; a native Windows Postgres owns 5432)
-2. Backend: `cd doc-intelligence-backend; mvn spring-boot:run` (needs OpenAI-compatible endpoint; see `claude-gateway`)
-3. Frontend: `cd doc-intelligence-frontend; copy .env.local.example .env.local; npm run dev` -> http://localhost:3000
+2. LLM gateway (`D:\Workstation\claude-gateway`, port 4000): `python -m claude_gateway.app`
+3. Processing service (`D:\Workstation\doc-agent-processing`, port 4001): `python -m doc_agent_processing.app`
+4. Backend: `cd doc-intelligence-backend; mvn spring-boot:run` (port 8080)
+5. Frontend: `cd doc-intelligence-frontend; copy .env.local.example .env.local; npm run dev` -> http://localhost:3000
 
-## Using Claude instead of OpenAI
-Run `D:\Workstation\claude-gateway` (port 4000) and start the backend with:
-```powershell
-$env:OPENAI_BASE_URL = "http://localhost:4000"; $env:OPENAI_API_KEY = "anything"
-```
-The proxy serves local 384-dim embeddings, so set `dimensions: 384` under `spring.ai.vectorstore.pgvector`
-in `application.yml` (and drop the `pgdata` volume / vector_store table if it was created with 1536).
+## Two separate AI services
+- `claude-gateway` (4000): the LLM brain, chat only. Reusable by any OpenAI-compatible client.
+- `doc-agent-processing` (4001): local embeddings. Its 384-dim output must match `dimensions: 384` under
+  `spring.ai.vectorstore.pgvector` in `application.yml`.
+
+The URLs are set in the backend's `application.yml` (`spring.ai.openai.chat.base-url` and
+`spring.ai.openai.embedding.base-url`); no environment variables are needed. Each app runs and restarts on its own.
 
 ## Notes / TODO
 - Java 17 (spec says 21+). 50-token chunk overlap not implemented (`TokenTextSplitter` has none).
