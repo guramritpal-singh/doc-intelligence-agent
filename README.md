@@ -3,6 +3,9 @@
 Spring Boot (Spring AI) + Next.js + PostgreSQL/pgvector RAG app.
 
 ## Layout
+This is a monorepo: the backend, frontend and processing service live in this one repo (their earlier commit
+histories were imported). `claude-gateway` (the reusable LLM brain) is a separate project outside this repo.
+
 ```
 docker-compose.yml, docker/init.sql   Postgres 16 + pgvector
 doc-intelligence-backend/             Java / Spring Boot  (com.example.docagent)
@@ -17,6 +20,7 @@ doc-intelligence-frontend/            Next.js (App Router) + Tailwind
   app/          layout + page
   components/   Uploader, Chat, SourceModal
   lib/api.js    every backend call + the SSE reader
+doc-intelligence-processing/          Python/FastAPI: local embeddings API (port 4001)
 ```
 
 ## Run
