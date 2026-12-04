@@ -23,7 +23,7 @@ spring:
           model: ${CHAT_MODEL:gpt-4o-mini}   # name is ignored by the gateway, which maps it to its own Claude model
           temperature: 0.2
       embedding:
-        # doc-agent-processing: local embeddings (384 dims, must match pgvector `dimensions` below)
+        # doc-intelligence-processing: local embeddings (384 dims, must match pgvector `dimensions` below)
         base-url: http://localhost:4001
         options:
           model: ${EMBEDDING_MODEL:text-embedding-3-small}
