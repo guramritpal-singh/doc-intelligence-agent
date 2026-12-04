@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <!-- Folder for the AI exchange log; override with app.ai-logging.dir -->
+    <springProperty scope="context" name="AI_LOG_DIR" source="app.ai-logging.dir" defaultValue="logs"/>
+
+    <!-- One JSON line per HTTP exchange with the claude-gateway and the embeddings service -->
+    <appender name="AI_EXCHANGE_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${AI_LOG_DIR}/ai-exchanges.jsonl</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+            <fileNamePattern>${AI_LOG_DIR}/ai-exchanges.%i.jsonl</fileNamePattern>
+            <minIndex>1</minIndex>
+            <maxIndex>5</maxIndex>
+        </rollingPolicy>
+        <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+            <maxFileSize>10MB</maxFileSize>
+        </triggeringPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- additivity=false: raw JSON goes only to the file, not the console -->
+    <logger name="AI_EXCHANGE" level="INFO" additivity="false">
+        <appender-ref ref="AI_EXCHANGE_FILE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
