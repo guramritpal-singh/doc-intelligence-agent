@@ -1,5 +1,5 @@
 [project]
-name = "doc-agent-processing"
+name = "doc-intelligence-processing"
 version = "0.1.0"
 description = "Document-processing services for the doc agent: OpenAI-compatible local embeddings API"
 requires-python = ">=3.10"

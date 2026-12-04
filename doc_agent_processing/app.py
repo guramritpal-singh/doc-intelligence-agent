@@ -7,7 +7,7 @@ from fastapi import FastAPI
 
 from .api import embeddings, models
 
-app = FastAPI(title="doc-agent-processing")
+app = FastAPI(title="doc-intelligence-processing")
 app.include_router(models.router)
 app.include_router(embeddings.router)
 

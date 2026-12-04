@@ -1,4 +1,4 @@
-# doc-agent-processing
+# doc-intelligence-processing
 
 Document-processing services for the doc agent, run **separately** from `claude-gateway` (the LLM brain).
 Today it serves one OpenAI-compatible API: **local text embeddings**. Default port **4001**.
@@ -17,7 +17,7 @@ configured `EMBEDDING_MODEL` is what runs.
 
 ## Run
 ```powershell
-cd D:\Workstation\doc-agent-processing
+cd D:\Workstation\Projects\doc-intelligence-agent\doc-intelligence-processing
 .\.venv\Scripts\Activate.ps1
 python -m doc_agent_processing.app        # http://127.0.0.1:4001
 ```
